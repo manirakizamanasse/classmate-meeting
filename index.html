@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classmate Meeting</title>
+    <script src="https://meet.jit.si/external_api.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a0033, #2a1b4a);
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 45px 40px;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #00ffcc, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle { color: #b0b0ff; margin-bottom: 35px; font-size: 1.1rem; }
+        .form-group { margin-bottom: 22px; text-align: left; }
+        label { display: block; margin-bottom: 8px; color: #ddd; font-weight: 500; }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 0 3px rgba(0, 191, 255, 0.4);
+        }
+
+        .btn-join {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, #00ccff, #00ffaa);
+            color: #000;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-join:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 204, 255, 0.5);
+        }
+
+        .info { margin-top: 25px; color: #aaa; font-size: 0.95rem; }
+        #meet { width: 100%; height: 100vh; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="home" class="container">
+        <div class="card">
+            <h1>🎓 Classmate Meeting</h1>
+            <p class="subtitle">Rejoignez vos camarades de classe</p>
+
+            <div class="form-group">
+                <label>Nom de la salle</label>
+                <input type="text" id="roomName" value="Cours_Maths_2026">
+            </div>
+
+            <div class="form-group">
+                <label>Votre nom</label>
+                <input type="text" id="displayName" value="Manassé">
+            </div>
+
+            <button onclick="joinMeeting()" class="btn-join">
+                Rejoindre la Visioconférence
+            </button>
+
+            <p class="info">Jusqu'à 20 personnes • Gratuit</p>
+        </div>
+    </div>
+
+    <div id="meeting" class="hidden">
+        <div id="meet"></div>
+    </div>
+
+    <script>
+        let api = null;
+
+        function joinMeeting() {
+            const roomName = document.getElementById('roomName').value.trim() || "Classmate_Default";
+            const displayName = document.getElementById('displayName').value.trim() || "Étudiant";
+
+            document.getElementById('home').classList.add('hidden');
+            document.getElementById('meeting').classList.remove('hidden');
+
+            const options = {
+                roomName: roomName,
+                width: "100%",
+                height: "100%",
+                parentNode: document.querySelector('#meet'),
+                userInfo: { displayName: displayName },
+                configOverwrite: {
+                    startWithAudioMuted: false,
+                    startWithVideoMuted: false,
+                    prejoinPageEnabled: false
+                },
+                interfaceConfigOverwrite: {
+                    SHOW_JITSI_WATERMARK: false,
+                    APP_NAME: "Classmate Meeting"
+                }
+            };
+
+            api = new JitsiMeetExternalAPI("meet.jit.si", options);
+        }
+
+        document.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") joinMeeting();
+        });
+    </script>
+</body>
+</html>
